@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data (large files — download locally)
+data/*.csv
+data/*.zip
+data/air-quality-data-in-india/
+
+# Generated artifacts (optional: commit small metrics only)
+models/*.joblib
+results/figures/*.png
+results/predictions/*.csv
+
+# Kaggle credentials
+.kaggle/
+results/metrics/*.json

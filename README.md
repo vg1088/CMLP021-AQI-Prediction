@@ -1,130 +1,88 @@
 # CMLP021 – AQI Prediction
 
-## Repository Name
-`aqi-prediction-ml`
+Machine learning pipeline to predict **Air Quality Index (AQI)** from environmental and pollution-related parameters using the [Air Quality Data in India](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india) dataset (2015–2020).
 
-## Dataset
-Kaggle Dataset: https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india
+## Quick start
 
-## Project Objective
+```bash
+pip install -r requirements.txt
+python scripts/download_data.py    # or: python scripts/generate_sample_data.py
+python main.py
+```
 
-Develop a Machine Learning model to predict Air Quality Index (AQI) values using environmental and pollution-related parameters to support environmental monitoring, public health awareness, and air quality forecasting.
+**Detailed instructions:** see [HOW_TO_RUN.md](HOW_TO_RUN.md).
 
----
+## Project objective
 
-## Milestone 1: Project Setup and Dataset Preparation
+Develop regression models that forecast AQI from pollutant readings (PM2.5, PM10, NO₂, etc.) to support environmental monitoring and air quality awareness.
 
-### Tasks
-- Create GitHub repository structure
-- Create a `data/` folder for dataset storage
-- Download air quality dataset from Kaggle
-- Place dataset files inside the `data/` folder
-- Organize project folders and files
-- Install required Python libraries
-- Configure development environment
-- Explore dataset structure and pollutant attributes
-- Define project workflow and objectives
+## Technologies
 
-### Deliverable
-Project environment configured and dataset prepared inside the `data/` folder.
+- Python, Pandas, NumPy  
+- Scikit-learn, XGBoost  
+- Matplotlib, Seaborn  
 
----
-
-## Milestone 2: Data Preprocessing and Exploratory Analysis
-
-### Tasks
-- Load dataset from the `data/` folder into Python
-- Handle missing and duplicate records
-- Normalize numerical feature values
-- Perform feature engineering
-- Conduct exploratory data analysis (EDA)
-- Visualize AQI trends and pollution patterns
-- Analyze pollutant relationships and environmental factors
-- Split dataset into training and testing datasets
-
-### Deliverable
-Processed dataset ready for model training.
-
----
-
-## Milestone 3: Model Development and Training
-
-### Tasks
-- Select prediction algorithm (Random Forest, XGBoost, Linear Regression, or LSTM)
-- Configure model parameters
-- Train AQI prediction model
-- Monitor training performance
-- Perform hyperparameter tuning
-- Save trained model checkpoints
-- Compare model performance iterations
-- Improve prediction accuracy
-
-### Deliverable
-Trained AQI prediction model.
-
----
-
-## Milestone 4: Model Evaluation and Results Analysis
-
-### Tasks
-- Evaluate model performance
-- Calculate MAE (Mean Absolute Error)
-- Calculate RMSE (Root Mean Square Error)
-- Measure R² score
-- Compare predicted vs actual AQI values
-- Visualize forecasting performance
-- Identify model limitations
-- Document findings and observations
-- Update README documentation
-
-### Deliverable
-Final AQI prediction system with performance evaluation.
-
----
-
-## Expected Outcome
-
-Develop an AI-powered AQI prediction system capable of forecasting air quality conditions and supporting environmental decision-making.
-
----
-
-## Technologies Used
-
-- Python
-- Scikit-learn
-- TensorFlow / PyTorch
-- Pandas
-- NumPy
-- XGBoost
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
-
----
-
-## Project Structure
+## Project structure
 
 ```text
 aqi-prediction-ml/
-│
-├── data/
-│   └── air_quality_dataset.csv
-│
-├── notebooks/
-├── models/
+├── data/                    # Kaggle dataset (city_day.csv)
+├── docs/                    # Model and evaluation documentation
+├── models/                  # Saved model checkpoints and scaler
+├── notebooks/               # Optional Jupyter notebooks
 ├── results/
+│   ├── figures/             # EDA and evaluation plots
+│   ├── metrics/             # JSON metrics and reports
+│   └── predictions/         # Test-set prediction CSVs
+├── scripts/
+│   ├── download_data.py     # Download from Kaggle
+│   └── generate_sample_data.py
 ├── src/
+│   ├── config.py            # Paths and constants
+│   ├── data_loader.py       # Load dataset from data/
+│   ├── preprocessing.py     # Cleaning, features, splits
+│   ├── models.py            # Model definitions
+│   ├── train.py             # Training and tuning
+│   ├── evaluate.py          # MAE, RMSE, R² evaluation
+│   └── visualize.py         # EDA and result plots
+├── main.py                  # Main execution entry point
 ├── requirements.txt
-├── README.md
-└── main.py
+├── HOW_TO_RUN.md
+└── README.md
 ```
 
----
+## Pipeline overview
 
-## Future Improvements
+| Stage | Module | Deliverable |
+|-------|--------|-------------|
+| Setup | `scripts/download_data.py` | Raw CSV in `data/` |
+| Preprocessing | `src/preprocessing.py` | Train/val/test splits, scaled features |
+| EDA | `src/visualize.py` | Plots in `results/figures/` |
+| Training | `src/train.py` | Models in `models/` |
+| Evaluation | `src/evaluate.py` | MAE, RMSE, R² in `results/metrics/` |
 
-- Improve AQI forecasting accuracy
-- Integrate real-time environmental sensor data
-- Add weather-based prediction factors
-- Optimize time-series forecasting models
-- Deploy as an environmental monitoring application
+## Models
+
+- Linear Regression (baseline)  
+- Random Forest Regressor  
+- XGBoost Regressor  
+
+The best model is selected by validation RMSE and evaluated on the held-out test set.
+
+## Milestones (course alignment)
+
+1. **Setup** — Repository structure, `data/` folder, dependencies  
+2. **Preprocessing & EDA** — Missing values, normalization, feature engineering, visualizations  
+3. **Training** — Multi-model training, optional hyperparameter tuning  
+4. **Evaluation** — MAE, RMSE, R², predicted vs actual plots, documentation  
+
+## Documentation
+
+- [HOW_TO_RUN.md](HOW_TO_RUN.md) — Setup and execution guide  
+- [docs/MODEL_DOCUMENTATION.md](docs/MODEL_DOCUMENTATION.md) — Features, models, limitations  
+
+## Future improvements
+
+- Real-time sensor integration  
+- Weather features and time-series models (LSTM)  
+- Deployment as a monitoring API or dashboard  
